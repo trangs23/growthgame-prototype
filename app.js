@@ -213,11 +213,21 @@
   const burger = document.querySelector('.burger');
   const menu = document.querySelector('.menu');
   if (burger && menu) {
+    const header = document.querySelector('header');
+    const placeMenu = function(){
+      if (!menu.classList.contains('is-open')) return;
+      const bottom = header ? Math.round(header.getBoundingClientRect().bottom) : 72;
+      menu.style.top = bottom + 'px';
+    };
     burger.setAttribute('aria-expanded', 'false');
     burger.addEventListener('click', function(){
       const open = menu.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) placeMenu();
+      else menu.style.top = '';
     });
+    window.addEventListener('resize', placeMenu);
+    window.addEventListener('scroll', placeMenu, {passive:true});
   }
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
