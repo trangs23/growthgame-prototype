@@ -1,0 +1,3 @@
+th-book1-gamification.jpg/.webp — flat front cover provided by Trang, 2026-11-14, converted from AVIF. No trim (the light gray is cover art, not a border).
+th-book2-goal-gap.jpg/.webp — copy of assets/shop/book2-goal-gap-gamify-card.jpg for the About books row.
+en-book1-anatomy, en-book2-goal-gap, en-book3-mechanics — English covers already in this folder (background-free).

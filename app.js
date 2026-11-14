@@ -207,3 +207,32 @@
     });
   }
 })();
+
+/* concept B: burger toggle + scroll reveal */
+(function(){
+  const burger = document.querySelector('.burger');
+  const menu = document.querySelector('.menu');
+  if (burger && menu) {
+    burger.setAttribute('aria-expanded', 'false');
+    burger.addEventListener('click', function(){
+      const open = menu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('is-in'); });
+    return;
+  }
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+  els.forEach(function(el){ io.observe(el); });
+})();
